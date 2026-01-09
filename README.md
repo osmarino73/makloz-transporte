@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Makloz Tech - Landing Page & Diagnosis Wizard
 
-## Getting Started
+Este proyecto es una Landing Page moderna y de alto rendimiento diseñada para Makloz Tech, enfocada en la conversión de leads B2B en el sector transporte.
 
-First, run the development server:
+## Tecnologías
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework**: Next.js 14/15 (App Router)
+- **Lenguaje**: TypeScript
+- **Estilos**: Tailwind CSS v4 + Variables CSS (Dark Mode)
+- **Animaciones**: Framer Motion
+- **Iconos**: Lucide React
+- **Componentes**: Customizados (inspirados en Shadcn/UI)
+
+## Estructura del Proyecto
+
+- `src/app/page.tsx`: Página principal (Hero + Features + Wizard Container).
+- `src/components/wizard/WizardRoot.tsx`: Lógica central del Wizard (Estado, Pasos, Envío a Webhook).
+- `src/components/layout/`: Componentes de estructura (HeroSection, FeaturesSection).
+- `src/components/ui/`: Componentes base reutilizables (Button, Input, Card, SelectionCard).
+- `src/lib/types.ts`: Definiciones de tipos para los datos del formulario.
+
+## Configuración del Webhook
+
+Para que el formulario envíe datos reales, edita el archivo `src/components/wizard/WizardRoot.tsx`:
+
+```typescript
+const N8N_WEBHOOK_URL = "https://your-n8n-instance.com/webhook/makloz-lead";
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Reemplaza la URL con tu endpoint de n8n.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Ejecución
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+2. Correr servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+3. Abrir `http://localhost:3000`
